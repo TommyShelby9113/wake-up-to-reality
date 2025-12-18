@@ -1,0 +1,733 @@
+{% extends "base.html" %}
+
+{% block title %}خانه - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section Styles */
+    .hero {
+        background: linear-gradient(135deg, 
+            rgba(15, 61, 62, 0.95) 0%, 
+            rgba(8, 61, 61, 0.95) 100%),
+            url("{{ url_for('static', filename='img/hero-bg.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        padding: 8rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: url("{{ url_for('static', filename='img/pattern.png') }}") repeat;
+        opacity: 0.1;
+        pointer-events: none;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+    
+    .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+        font-size: 0.9rem;
+    }
+    
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        background: var(--light);
+        padding: 4rem 0;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        transition: transform var(--transition-normal);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 1rem;
+        color: var(--gray);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content animate-fade-in-up">
+            <h1 class="hero-title">
+                تشخیص هوشمند سرطان پوست<br>
+                <span style="color: var(--accent);">با دقت ۹۴٪</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                اولین سامانه هوش مصنوعی پزشکی فارسی‌زبان برای تشخیص سرطان پوست، 
+                مشاوره پزشکی شخصی‌شده و تحلیل ژنتیک دارو با استفاده از پیشرفته‌ترین 
+                فناوری‌های یادگیری عمیق
+            </p>
+            
+            <div class="hero-badges">
+                <span class="hero-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    امن و رمزنگاری شده
+                </span>
+                <span class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    پردازش سریع (زیر ۱۰ ثانیه)
+                </span>
+                <span class="hero-badge">
+                    <i class="fas fa-user-md"></i>
+                    تأیید پزشکان متخصص
+                </span>
+                <span class="hero-badge">
+                    <i class="fas fa-clock"></i>
+                    پشتیبانی ۲۴ ساعته
+                </span>
+            </div>
+            
+            <div class="hero-actions">
+                <a href="#analyze" class="btn btn-accent btn-lg">
+                    <i class="fas fa-camera-medical"></i>
+                    شروع آنالیز رایگان
+                </a>
+                <a href="#chat" class="btn btn-outline btn-lg" style="color: white; border-color: white;">
+                    <i class="fas fa-robot"></i>
+                    مشاوره هوشمند
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-count="94">0</div>
+                    <div class="stat-label">درصد دقت تشخیص</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="10000">0</div>
+                    <div class="stat-label">آنالیز موفق</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-label">ساعت پشتیبانی</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-label">کاربر راضی</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">چرا SI-Medical-AI؟</h2>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera-medical"></i>
+                    </div>
+                    <h3>تشخیص هوشمند سرطان پوست</h3>
+                    <p>
+                        با استفاده از شبکه عصبی عمیق (CNN)، ضایعات پوستی را با دقت ۹۴٪ تشخیص می‌دهد.
+                        قابلیت آنالیز تصاویر در کمتر از ۱۰ ثانیه با ارائه گزارش کامل.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> تشخیص ۸ نوع ضایعه پوستی</li>
+                        <li><i class="fas fa-check text-success"></i> ارائه درصد اطمینان</li>
+                        <li><i class="fas fa-check text-success"></i> توصیه‌های شخصی‌شده</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>مشاور پزشکی هوش مصنوعی</h3>
+                    <p>
+                        دستیار هوشمند پزشکی با قابلیت پاسخگویی به سوالات تخصصی و ارائه 
+                        راهنمایی‌های شخصی‌شده بر اساس شرایط شما.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> پاسخ‌های مبتنی بر شواهد علمی</li>
+                        <li><i class="fas fa-check text-success"></i> هشدار شرایط اورژانسی</li>
+                        <li><i class="fas fa-check text-success"></i> یادگیری از مکالمات قبلی</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3>تحلیل ژنتیک دارو</h3>
+                    <p>
+                        تعیین دوز دقیق دارو بر اساس ژن‌های متابولیسم شما برای جلوگیری از 
+                        عوارض جانبی و افزایش اثربخشی درمان.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> تحلیل ۵۰+ ژن دارویی</li>
+                        <li><i class="fas fa-check text-success"></i> پیش‌بینی عوارض جانبی</li>
+                        <li><i class="fas fa-check text-success"></i> راهنمایی دوز بهینه</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>داشبورد سلامت شخصی</h3>
+                    <p>
+                        پیگیری تاریخچه سلامت، نتایج آزمایش‌ها و پیشرفت درمان در یک پنل 
+                        کاربری جامع و هوشمند.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> ذخیره تاریخچه کامل</li>
+                        <li><i class="fas fa-check text-success"></i> نمودارهای پیشرفت</li>
+                        <li><i class="fas fa-check text-success"></i> یادآوری معاینه</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>گزارش‌گیری حرفه‌ای</h3>
+                    <p>
+                        تولید گزارش‌های پزشکی PDF با تمام جزئیات برای ارائه به پزشک 
+                        معالج یا بایگانی شخصی.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> قالب‌های استاندارد پزشکی</li>
+                        <li><i class="fas fa-check text-success"></i> پشتیبانی از چند زبان</li>
+                        <li><i class="fas fa-check text-success"></i> امنیت بالا</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card animate-fade-in-up" style="animation-delay: 0.6s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>دسترسی همیشه و همه‌جا</h3>
+                    <p>
+                        استفاده آسان از طریق مرورگر در تمام دستگاه‌ها بدون نیاز به نصب 
+                        نرم‌افزار اضافی.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success"></i> طراحی واکنش‌گرا</li>
+                        <li><i class="fas fa-check text-success"></i> کارآیی بالا در موبایل</li>
+                        <li><i class="fas fa-check text-success"></i> آفلاین مود محدود</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">چگونه کار می‌کند؟</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">۱</div>
+                    <div class="step-content">
+                        <h3>آپلود تصویر</h3>
+                        <p>تصویر ضایعه پوستی خود را آپلود کنید یا با دوربین عکس بگیرید.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">۲</div>
+                    <div class="step-content">
+                        <h3>پردازش هوشمند</h3>
+                        <p>سیستم با هوش مصنوعی پیشرفته تصویر را تحلیل می‌کند.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">۳</div>
+                    <div class="step-content">
+                        <h3>دریافت نتایج</h3>
+                        <p>تشخیص اولیه، درصد اطمینان و توصیه‌ها را دریافت کنید.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">۴</div>
+                    <div class="step-content">
+                        <h3>مشاوره تخصصی</h3>
+                        <p>با پزشک هوش مصنوعی مشورت کنید و راهنمایی دریافت کنید.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Analysis Section -->
+    <section id="analyze" class="section">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">تشخیص سرطان پوست با AI</h2>
+            
+            <div class="analyze-card card animate-fade-in-up">
+                <div class="card-body">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 class="upload-title">تصویر پوست خود را اینجا رها کنید</h3>
+                        <p class="upload-subtitle">یا برای انتخاب فایل کلیک کنید</p>
+                        <p class="upload-info">
+                            <i class="fas fa-info-circle"></i>
+                            فرمت‌های مجاز: JPG, PNG, BMP, TIFF, WebP (حداکثر 20MB)
+                        </p>
+                        
+                        <div class="file-input-wrapper">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-folder-open"></i>
+                                انتخاب تصویر
+                            </button>
+                            <input type="file" id="skinImage" accept=".jpg,.jpeg,.png,.bmp,.tiff,.webp" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div class="image-preview" id="imagePreview">
+                        <div class="preview-container">
+                            <img id="previewImage" class="preview-image" alt="تصویر انتخابی">
+                            <div class="preview-overlay">
+                                <span id="fileName">تصویر.jpg</span>
+                                <button class="btn btn-sm btn-danger" onclick="clearImage()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Analyze Button -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-accent btn-lg" id="analyzeBtn" disabled>
+                            <i class="fas fa-play-circle"></i>
+                            شروع آنالیز هوشمند
+                        </button>
+                    </div>
+                    
+                    <!-- Loading Indicator -->
+                    <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+                        <div class="loader"></div>
+                        <p class="loading-text">در حال آنالیز تصویر...</p>
+                        <p class="loading-subtext">لطفاً چند لحظه صبر کنید</p>
+                    </div>
+                    
+                    <!-- Results Section -->
+                    <div class="results-section" id="resultsSection">
+                        <h3 class="result-title">
+                            <i class="fas fa-clipboard-check"></i>
+                            نتایج آنالیز
+                        </h3>
+                        
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">تشخیص اولیه</div>
+                                <div class="result-value" id="resultDiagnosis">-</div>
+                            </div>
+                            
+                            <div class="result-item">
+                                <div class="result-label">درصد اطمینان مدل</div>
+                                <div class="result-value" id="resultConfidence">-</div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceBar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-item">
+                                <div class="result-label">سطح خطر</div>
+                                <div class="result-value" id="resultRisk">-</div>
+                            </div>
+                            
+                            <div class="result-item">
+                                <div class="result-label">زمان پردازش</div>
+                                <div class="result-value" id="resultTime">-</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recommendations -->
+                        <div class="recommendations">
+                            <h4><i class="fas fa-lightbulb"></i> توصیه‌های پزشکی</h4>
+                            <ul id="recommendationsList">
+                                <!-- Recommendations will be added here -->
+                            </ul>
+                        </div>
+                        
+                        <!-- Report Actions -->
+                        <div class="report-actions">
+                            <button class="btn btn-danger" onclick="downloadReport()">
+                                <i class="fas fa-file-pdf"></i>
+                                دریافت گزارش PDF
+                            </button>
+                            <button class="btn btn-info" onclick="shareResults('whatsapp')">
+                                <i class="fab fa-whatsapp"></i>
+                                اشتراک در واتس‌اپ
+                            </button>
+                            <button class="btn btn-primary" onclick="shareResults('telegram')">
+                                <i class="fab fa-telegram"></i>
+                                اشتراک در تلگرام
+                            </button>
+                            <button class="btn btn-secondary" onclick="saveToHistory()">
+                                <i class="fas fa-save"></i>
+                                ذخیره در تاریخچه
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">دستیار پزشکی هوشمند</h2>
+            
+            <div class="chat-container card animate-fade-in-up">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-info">
+                        <h3>دکتر سایمکس</h3>
+                        <p>دستیار پزشکی هوشمند شما - ۲۴ ساعته در خدمت</p>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn btn-sm btn-outline" onclick="clearChat()">
+                            <i class="fas fa-trash"></i>
+                            پاک کردن چت
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="exportChat()">
+                            <i class="fas fa-download"></i>
+                            ذخیره مکالمه
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here -->
+                </div>
+                
+                <!-- Chat Suggestions -->
+                <div class="chat-suggestions" id="chatSuggestions">
+                    <p>سوالات متداول:</p>
+                    <div class="suggestion-buttons">
+                        <!-- Suggestions will be added here -->
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-area">
+                    <textarea 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="سوال پزشکی خود را اینجا بنویسید... (برای ارسال Enter + Ctrl را بزنید)"
+                        rows="3"></textarea>
+                    <button class="btn btn-primary btn-send" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        ارسال
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">نظرات کاربران</h2>
+            
+            <div class="testimonials">
+                <div class="testimonial-card animate-fade-in-up">
+                    <div class="testimonial-content">
+                        <p>
+                            "با تشکر از تیم SI-Medical-AI. تشخیص سیستم کاملاً با نتیجه 
+                            بیوپسی من مطابقت داشت. واقعاً زندگی‌ساز بود!"
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h4>محمد رضایی</h4>
+                            <p>تهران - ۴۲ ساله</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="testimonial-content">
+                        <p>
+                            "دستیار پزشکی سیستم بسیار حرفه‌ای و دقیق پاسخ می‌دهد. 
+                            راهنمایی‌هایش واقعاً مفید بود."
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س</div>
+                        <div class="author-info">
+                            <h4>سارا محمدی</h4>
+                            <p>اصفهان - ۳۵ ساله</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="testimonial-content">
+                        <p>
+                            "سیستم تشخیص تصویر فوق‌العاده دقیق است. گزارش PDF 
+                            تولید شده بسیار حرفه‌ای و کامل بود."
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ع</div>
+                        <div class="author-info">
+                            <h4>علی کریمی</h4>
+                            <p>مشهد - ۵۰ ساله</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="animate-fade-in">همین حالا شروع کنید</h2>
+            <p class="mb-4 animate-fade-in" style="animation-delay: 0.1s;">
+                به خانواده هزاران کاربر راضی SI-Medical-AI بپیوندید و از خدمات 
+                پیشرفته پزشکی هوش مصنوعی بهره‌مند شوید.
+            </p>
+            
+            <div class="cta-actions animate-fade-in-up" style="animation-delay: 0.2s;">
+                {% if not session.get('user_id') %}
+                    <a href="{{ url_for('register') }}" class="btn btn-accent btn-lg">
+                        <i class="fas fa-user-plus"></i>
+                        ثبت‌نام رایگان
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg" style="color: white; border-color: white;">
+                        <i class="fas fa-sign-in-alt"></i>
+                        ورود به حساب کاربری
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-accent btn-lg">
+                        <i class="fas fa-tachometer-alt"></i>
+                        رفتن به داشبورد
+                    </a>
+                    <a href="#analyze" class="btn btn-outline btn-lg" style="color: white; border-color: white;">
+                        <i class="fas fa-camera-medical"></i>
+                        آنالیز تصویر جدید
+                    </a>
+                {% endif %}
+            </div>
+            
+            <p class="mt-4 text-muted animate-fade-in" style="animation-delay: 0.3s;">
+                <i class="fas fa-lock"></i>
+                تمام اطلاعات شما به صورت رمزنگاری شده ذخیره می‌شود.
+            </p>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate numbers
+    function animateNumbers() {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-count');
+            const increment = target / 200;
+            let current = 0;
+            
+            const updateCount = () => {
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            
+            updateCount();
+        });
+    }
+    
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (entry.target.classList.contains('stats-section')) {
+                    animateNumbers();
+                }
+                
+                // Add animation classes
+                if (entry.target.classList.contains('reveal')) {
+                    entry.target.classList.add('revealed');
+                }
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe elements
+    document.addEventListener('DOMContentLoaded', () => {
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Observe reveal elements
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    });
+    
+    // Clear image function
+    function clearImage() {
+        const fileInput = document.getElementById('skinImage');
+        const preview = document.getElementById('imagePreview');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        
+        if (fileInput) fileInput.value = '';
+        if (preview) preview.style.display = 'none';
+        if (analyzeBtn) {
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<i class="fas fa-play-circle"></i> شروع آنالیز هوشمند';
+        }
+        
+        window.imageAnalyzer.currentImage = null;
+    }
+    
+    // Download report
+    async function downloadReport() {
+        if (window.imageAnalyzer && window.imageAnalyzer.downloadReport) {
+            await window.imageAnalyzer.downloadReport();
+        }
+    }
+    
+    // Share results
+    function shareResults(platform) {
+        if (window.imageAnalyzer && window.imageAnalyzer.shareResults) {
+            const event = { target: { dataset: { platform } } };
+            window.imageAnalyzer.shareResults(event);
+        }
+    }
+    
+    // Save to history
+    function saveToHistory() {
+        if (window.imageAnalyzer && window.imageAnalyzer.currentResults) {
+            window.imageAnalyzer.addToHistory(window.imageAnalyzer.currentResults);
+            if (window.showToast) {
+                window.showToast('نتایج در تاریخچه ذخیره شد.', 'success');
+            }
+        }
+    }
+    
+    // Chat functions
+    function clearChat() {
+        if (window.chatManager && window.chatManager.clearChat) {
+            window.chatManager.clearChat();
+        }
+    }
+    
+    function exportChat() {
+        if (window.chatManager && window.chatManager.exportConversation) {
+            window.chatManager.exportConversation();
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+# فایل requirements.txt را با این محتوا جایگزین یا به‌روز کنید
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-Migrate==4.0.5
+flask-session==0.5.0
+Flask-CORS==4.0.0
+Flask-Limiter==3.11.0
+Flask-Compress==1.14
+
+# پایگاه داده
+SQLAlchemy==2.0.19
+psycopg2-binary==2.9.7  # برای PostgreSQL در Render
+alembic==1.12.1
+
+# === جایگزین کردن TensorFlow با نسخه سبک‌تر ===
+tensorflow-cpu==2.13.0  # به جای tensorflow==2.13.0
+# یا از نسخه LIGHT وزن‌تر استفاده کنید:
+# tensorflow-cpu>=2.13.0
+
+# کتابخانه‌های ضروری ML
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+opencv-python-headless==4.8.0.76  # نسخه سبک‌تر OpenCV
+Pillow==10.0.0
+
+# OpenAI
+openai==0.28.1
+tiktoken==0.5.1
+
+# PDF
+reportlab==4.0.4
+
+# ابزارهای سیستمی
+psutil==5.9.6
+python-dateutil==2.8.2
+requests==2.31.0
+python-dotenv==1.0.0
+
+# deployment
+gunicorn==21.2.0
+eventlet==0.33.3
+whitenoise==6.5.0

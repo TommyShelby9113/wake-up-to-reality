@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}ورود - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+    
+    .auth-card {
+        width: 100%;
+        max-width: 400px;
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+    
+    .auth-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .auth-logo {
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+        color: var(--primary);
+    }
+    
+    .auth-body {
+        padding: 2rem;
+    }
+    
+    .auth-footer {
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--light);
+        border-top: 1px solid var(--gray-light);
+    }
+    
+    .social-login {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .social-btn {
+        flex: 1;
+        padding: 0.75rem;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--radius-md);
+        background: white;
+        color: var(--dark);
+        text-decoration: none;
+        text-align: center;
+        transition: all var(--transition-fast);
+    }
+    
+    .social-btn:hover {
+        background: var(--light);
+        transform: translateY(-2px);
+    }
+    
+    .social-btn.google {
+        color: #DB4437;
+        border-color: #DB4437;
+    }
+    
+    .social-btn.github {
+        color: #333;
+        border-color: #333;
+    }
+    
+    .form-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--gray);
+    }
+    
+    .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .forgot-password {
+        font-size: 0.9rem;
+        color: var(--primary);
+        text-decoration: none;
+    }
+    
+    .forgot-password:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card animate-fade-in-up">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fas fa-brain-medical"></i>
+            </div>
+            <h1>ورود به حساب کاربری</h1>
+            <p>به SI-Medical-AI خوش آمدید</p>
+        </div>
+        
+        <div class="auth-body">
+            <form id="loginForm" method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i>
+                        نام کاربری یا ایمیل
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-control" 
+                        placeholder="username یا email@example.com"
+                        required
+                        autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        رمز عبور
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-control" 
+                        placeholder="رمز عبور خود را وارد کنید"
+                        required>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        <span>مرا به خاطر بسپار</span>
+                    </label>
+                    <a href="{{ url_for('index') }}#contact" class="forgot-password">
+                        رمز عبور را فراموش کرده‌اید؟
+                    </a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i>
+                    ورود به سیستم
+                </button>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            {% if category in ['error', 'danger'] %}
+                                <div class="alert alert-{{ category }} mt-3">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    {{ message }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </form>
+            
+            <div class="social-login">
+                <a href="#" class="social-btn google">
+                    <i class="fab fa-google"></i>
+                    Google
+                </a>
+                <a href="#" class="social-btn github">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+            </div>
+        </div>
+        
+        <div class="auth-footer">
+            <div class="form-footer">
+                <p>حساب کاربری ندارید؟ 
+                    <a href="{{ url_for('register') }}" class="text-primary">
+                        همین حالا ثبت‌نام کنید
+                    </a>
+                </p>
+                <p class="mt-2">
+                    <a href="{{ url_for('index') }}" class="text-muted">
+                        <i class="fas fa-arrow-right"></i>
+                        بازگشت به صفحه اصلی
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('loginForm');
+        
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const remember = document.querySelector('input[name="remember"]').checked;
+            
+            // Basic validation
+            if (!username || !password) {
+                showToast('لطفاً نام کاربری و رمز عبور را وارد کنید.', 'error');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ورود...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Send login request
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        remember: remember
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('ورود موفقیت‌آمیز بود!', 'success');
+                    
+                    // Redirect to dashboard after short delay
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1000);
+                } else {
+                    showToast(data.error || 'نام کاربری یا رمز عبور اشتباه است.', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('خطا در ارتباط با سرور.', 'error');
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Password visibility toggle
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.createElement('button');
+        passwordToggle.type = 'button';
+        passwordToggle.className = 'password-toggle';
+        passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+        passwordToggle.style.position = 'absolute';
+        passwordToggle.style.left = '10px';
+        passwordToggle.style.top = '50%';
+        passwordToggle.style.transform = 'translateY(-50%)';
+        passwordToggle.style.background = 'none';
+        passwordToggle.style.border = 'none';
+        passwordToggle.style.cursor = 'pointer';
+        passwordToggle.style.color = 'var(--gray)';
+        
+        const passwordGroup = passwordInput.parentElement;
+        passwordGroup.style.position = 'relative';
+        passwordGroup.appendChild(passwordToggle);
+        
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+        
+        // Enter key to submit
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+        
+        // Social login handlers
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const provider = this.classList.contains('google') ? 'google' : 'github';
+                showToast(`ورود با ${provider} به زودی فعال خواهد شد.`, 'info');
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}صفحه یافت نشد - ۴۰۴{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-container {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 1rem;
+    }
+    
+    .error-content {
+        max-width: 600px;
+    }
+    
+    .error-code {
+        font-size: 8rem;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+    }
+    
+    .error-title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+    }
+    
+    .error-message {
+        font-size: 1.125rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+    
+    .error-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .error-search {
+        max-width: 400px;
+        margin: 2rem auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-content animate-fade-in-up">
+        <div class="error-code">۴۰۴</div>
+        <h1 class="error-title">صفحه مورد نظر یافت نشد!</h1>
+        <p class="error-message">
+            متأسفانه صفحه‌ای که به دنبال آن هستید وجود ندارد، حذف شده یا آدرس آن تغییر کرده است.
+            لطفاً از درستی لینک اطمینان حاصل کنید یا از طریق جستجو یا منو به ادامه کار بپردازید.
+        </p>
+        
+        <div class="error-search">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="در سایت جستجو کنید..." id="searchInput">
+                <button class="btn btn-primary" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="error-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                بازگشت به خانه
+            </a>
+            <a href="{{ url_for('index') }}#analyze" class="btn btn-outline">
+                <i class="fas fa-camera-medical"></i>
+                تشخیص تصویر
+            </a>
+            <a href="{{ url_for('index') }}#chat" class="btn btn-outline">
+                <i class="fas fa-robot"></i>
+                مشاوره هوشمند
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">
+                <i class="fas fa-headset"></i>
+                تماس با پشتیبانی
+            </a>
+        </div>
+        
+        <div class="mt-5">
+            <p class="text-muted">
+                اگر فکر می‌کنید این یک خطا است، لطفاً با پشتیبانی تماس بگیرید.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function performSearch() {
+        const query = document.getElementById('searchInput').value;
+        if (query.trim()) {
+            // در اینجا می‌توانید جستجو را پیاده‌سازی کنید
+            showToast(`در حال جستجو برای: ${query}`, 'info');
+            // به صفحه جستجو هدایت کنید یا نتایج را نمایش دهید
+            window.location.href = `/search?q=${encodeURIComponent(query)}`;
+        }
+    }
+    
+    // فعال کردن جستجو با دکمه Enter
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            performSearch();
+        }
+    });
+</script>
+{% endblock %}

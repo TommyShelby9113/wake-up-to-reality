@@ -1,0 +1,742 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-steps {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        gap: 1rem;
+    }
+    
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        transition: all var(--transition-normal);
+    }
+    
+    .step.active .step-number {
+        background: var(--primary);
+        color: white;
+    }
+    
+    .step.completed .step-number {
+        background: var(--success);
+        color: white;
+    }
+    
+    .step-label {
+        font-size: 0.9rem;
+        color: var(--gray);
+    }
+    
+    .step.active .step-label {
+        color: var(--primary);
+        font-weight: 500;
+    }
+    
+    .step-content {
+        display: none;
+    }
+    
+    .step-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .form-navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--gray-light);
+    }
+    
+    .password-strength {
+        margin-top: 0.5rem;
+    }
+    
+    .strength-bar {
+        height: 4px;
+        background: var(--gray-light);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        margin-bottom: 0.25rem;
+    }
+    
+    .strength-fill {
+        height: 100%;
+        width: 0;
+        transition: width var(--transition-normal), background var(--transition-normal);
+    }
+    
+    .strength-text {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+    
+    .password-requirements {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-top: 0.5rem;
+    }
+    
+    .requirement {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .requirement i {
+        font-size: 0.7rem;
+    }
+    
+    .requirement.met {
+        color: var(--success);
+    }
+    
+    .requirement.unmet {
+        color: var(--gray);
+    }
+    
+    .terms-agreement {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+    
+    .terms-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card animate-fade-in-up">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h1>ثبت‌نام در SI-Medical-AI</h1>
+            <p>اولین گام برای استفاده از خدمات پزشکی هوش مصنوعی</p>
+        </div>
+        
+        <div class="auth-body">
+            <!-- Registration Steps -->
+            <div class="register-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">۱</div>
+                    <div class="step-label">اطلاعات پایه</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">۲</div>
+                    <div class="step-label">اطلاعات سلامت</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">۳</div>
+                    <div class="step-label">تأیید نهایی</div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Basic Information -->
+            <div class="step-content active" id="step-1">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="full_name" class="form-label">
+                            <i class="fas fa-user"></i>
+                            نام کامل
+                        </label>
+                        <input 
+                            type="text" 
+                            id="full_name" 
+                            name="full_name" 
+                            class="form-control" 
+                            placeholder="نام و نام خانوادگی"
+                            required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-at"></i>
+                                    نام کاربری
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="username" 
+                                    name="username" 
+                                    class="form-control" 
+                                    placeholder="username"
+                                    required>
+                                <div class="form-text">حداقل ۳ کاراکتر</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    ایمیل
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-control" 
+                                    placeholder="email@example.com"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock"></i>
+                                    رمز عبور
+                                </label>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="form-control" 
+                                    placeholder="رمز عبور"
+                                    required
+                                    oninput="checkPasswordStrength(this.value)">
+                                
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill" id="strengthFill"></div>
+                                    </div>
+                                    <div class="strength-text" id="strengthText">ضعیف</div>
+                                </div>
+                                
+                                <div class="password-requirements">
+                                    <div class="requirement" id="req-length">
+                                        <i class="fas fa-circle"></i>
+                                        <span>حداقل ۸ کاراکتر</span>
+                                    </div>
+                                    <div class="requirement" id="req-upper">
+                                        <i class="fas fa-circle"></i>
+                                        <span>حروف بزرگ انگلیسی</span>
+                                    </div>
+                                    <div class="requirement" id="req-lower">
+                                        <i class="fas fa-circle"></i>
+                                        <span>حروف کوچک انگلیسی</span>
+                                    </div>
+                                    <div class="requirement" id="req-number">
+                                        <i class="fas fa-circle"></i>
+                                        <span>اعداد</span>
+                                    </div>
+                                    <div class="requirement" id="req-special">
+                                        <i class="fas fa-circle"></i>
+                                        <span>کاراکترهای خاص</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock"></i>
+                                    تکرار رمز عبور
+                                </label>
+                                <input 
+                                    type="password" 
+                                    id="confirm_password" 
+                                    name="confirm_password" 
+                                    class="form-control" 
+                                    placeholder="تکرار رمز عبور"
+                                    required
+                                    oninput="checkPasswordMatch()">
+                                <div class="form-text" id="passwordMatchText"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline" disabled>
+                            <i class="fas fa-arrow-right"></i>
+                            قبلی
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                            بعدی
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Step 2: Health Information -->
+            <div class="step-content" id="step-2">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-birthday-cake"></i>
+                        تاریخ تولد
+                    </label>
+                    <input 
+                        type="date" 
+                        id="date_of_birth" 
+                        name="date_of_birth" 
+                        class="form-control">
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-venus-mars"></i>
+                                جنسیت
+                            </label>
+                            <select id="gender" name="gender" class="form-control">
+                                <option value="">انتخاب کنید</option>
+                                <option value="male">مرد</option>
+                                <option value="female">زن</option>
+                                <option value="other">سایر</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-tint"></i>
+                                گروه خونی
+                            </label>
+                            <select id="blood_type" name="blood_type" class="form-control">
+                                <option value="">انتخاب کنید</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-phone"></i>
+                        شماره تلفن
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        class="form-control" 
+                        placeholder="09xxxxxxxxx">
+                </div>
+                
+                <div class="terms-agreement">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="terms-text">
+                        با 
+                        <a href="{{ url_for('terms') }}" target="_blank">قوانین و مقررات</a>
+                        و 
+                        <a href="{{ url_for('privacy') }}" target="_blank">حریم خصوصی</a>
+                        SI-Medical-AI موافقم. همچنین می‌پذیرم که این سیستم جایگزین 
+                        پزشک نیست و تنها برای راهنمایی اولیه است.
+                    </label>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-outline" onclick="prevStep(1)">
+                        <i class="fas fa-arrow-right"></i>
+                        قبلی
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                        بعدی
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Confirmation -->
+            <div class="step-content" id="step-3">
+                <div class="text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle fa-4x text-success"></i>
+                    </div>
+                    
+                    <h3>آماده ثبت‌نام هستید؟</h3>
+                    <p class="text-muted mb-4">
+                        اطلاعات شما با موفقیت ثبت شد. با کلیک بر روی دکمه زیر، 
+                        ثبت‌نام شما نهایی خواهد شد.
+                    </p>
+                    
+                    <div class="registration-summary mb-4">
+                        <div class="summary-item">
+                            <strong>نام:</strong>
+                            <span id="summary-name">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>ایمیل:</strong>
+                            <span id="summary-email">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>تاریخ تولد:</strong>
+                            <span id="summary-dob">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>جنسیت:</strong>
+                            <span id="summary-gender">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        پس از ثبت‌نام، لینک فعال‌سازی به ایمیل شما ارسال خواهد شد.
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+                        <i class="fas fa-arrow-right"></i>
+                        قبلی
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="submitRegistration()">
+                        <i class="fas fa-check"></i>
+                        ثبت‌نام نهایی
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-footer">
+            <div class="form-footer">
+                <p>قبلاً حساب کاربری دارید؟ 
+                    <a href="{{ url_for('login') }}" class="text-primary">
+                        وارد شوید
+                    </a>
+                </p>
+                <p class="mt-2">
+                    <a href="{{ url_for('index') }}" class="text-muted">
+                        <i class="fas fa-arrow-right"></i>
+                        بازگشت به صفحه اصلی
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentStep = 1;
+    let formData = {};
+    
+    // Password strength checker
+    function checkPasswordStrength(password) {
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+        
+        // Requirements
+        const requirements = {
+            length: password.length >= 8,
+            upper: /[A-Z]/.test(password),
+            lower: /[a-z]/.test(password),
+            number: /\d/.test(password),
+            special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)
+        };
+        
+        // Update requirement indicators
+        Object.keys(requirements).forEach(key => {
+            const element = document.getElementById(`req-${key}`);
+            if (element) {
+                element.className = requirements[key] ? 'requirement met' : 'requirement unmet';
+                element.querySelector('i').className = requirements[key] ? 'fas fa-check-circle' : 'fas fa-circle';
+            }
+        });
+        
+        // Calculate strength score
+        let score = 0;
+        Object.values(requirements).forEach(met => met && score++);
+        
+        // Update strength bar and text
+        const percentages = [0, 20, 40, 60, 80, 100];
+        const texts = ['خیزی ضعیف', 'ضعیف', 'متوسط', 'قوی', 'خیلی قوی'];
+        const colors = ['#dc3545', '#ffc107', '#ffc107', '#17a2b8', '#28a745'];
+        
+        strengthFill.style.width = `${percentages[score]}%`;
+        strengthFill.style.background = colors[score];
+        strengthText.textContent = texts[score] || 'ضعیف';
+        strengthText.style.color = colors[score];
+    }
+    
+    // Password match checker
+    function checkPasswordMatch() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        const matchText = document.getElementById('passwordMatchText');
+        
+        if (!confirmPassword) {
+            matchText.textContent = '';
+            matchText.className = 'form-text';
+            return;
+        }
+        
+        if (password === confirmPassword) {
+            matchText.textContent = 'رمز عبور مطابقت دارد ✓';
+            matchText.className = 'form-text text-success';
+        } else {
+            matchText.textContent = 'رمز عبور مطابقت ندارد ✗';
+            matchText.className = 'form-text text-danger';
+        }
+    }
+    
+    // Step navigation
+    function goToStep(step) {
+        // Validate current step before moving
+        if (step > currentStep && !validateStep(currentStep)) {
+            return;
+        }
+        
+        // Update steps UI
+        document.querySelectorAll('.step').forEach(s => {
+            const stepNum = parseInt(s.dataset.step);
+            s.classList.remove('active', 'completed');
+            
+            if (stepNum < step) {
+                s.classList.add('completed');
+            } else if (stepNum === step) {
+                s.classList.add('active');
+            }
+        });
+        
+        // Hide all step contents
+        document.querySelectorAll('.step-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Show target step content
+        document.getElementById(`step-${step}`).classList.add('active');
+        
+        // Save current step data
+        saveStepData(currentStep);
+        
+        currentStep = step;
+        
+        // Update summary in step 3
+        if (step === 3) {
+            updateSummary();
+        }
+    }
+    
+    function nextStep(next) {
+        if (validateStep(currentStep)) {
+            goToStep(next);
+        }
+    }
+    
+    function prevStep(prev) {
+        goToStep(prev);
+    }
+    
+    // Step validation
+    function validateStep(step) {
+        switch (step) {
+            case 1:
+                return validateStep1();
+            case 2:
+                return validateStep2();
+            default:
+                return true;
+        }
+    }
+    
+    function validateStep1() {
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        
+        // Username validation
+        if (username.length < 3) {
+            showToast('نام کاربری باید حداقل ۳ کاراکتر باشد.', 'error');
+            return false;
+        }
+        
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showToast('لطفاً یک ایمیل معتبر وارد کنید.', 'error');
+            return false;
+        }
+        
+        // Password validation
+        if (password.length < 8) {
+            showToast('رمز عبور باید حداقل ۸ کاراکتر باشد.', 'error');
+            return false;
+        }
+        
+        if (password !== confirmPassword) {
+            showToast('رمز عبور و تکرار آن مطابقت ندارند.', 'error');
+            return false;
+        }
+        
+        // Check password strength
+        const requirements = {
+            length: password.length >= 8,
+            upper: /[A-Z]/.test(password),
+            lower: /[a-z]/.test(password),
+            number: /\d/.test(password)
+        };
+        
+        const metRequirements = Object.values(requirements).filter(met => met).length;
+        if (metRequirements < 3) {
+            showToast('لطفاً رمز عبور قوی‌تری انتخاب کنید.', 'error');
+            return false;
+        }
+        
+        return true;
+    }
+    
+    function validateStep2() {
+        const terms = document.getElementById('terms');
+        
+        if (!terms.checked) {
+            showToast('لطفاً قوانین و مقررات را بپذیرید.', 'error');
+            return false;
+        }
+        
+        return true;
+    }
+    
+    // Save step data
+    function saveStepData(step) {
+        switch (step) {
+            case 1:
+                formData = {
+                    ...formData,
+                    full_name: document.getElementById('full_name').value,
+                    username: document.getElementById('username').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                };
+                break;
+                
+            case 2:
+                formData = {
+                    ...formData,
+                    date_of_birth: document.getElementById('date_of_birth').value,
+                    gender: document.getElementById('gender').value,
+                    blood_type: document.getElementById('blood_type').value,
+                    phone: document.getElementById('phone').value,
+                    terms: document.getElementById('terms').checked
+                };
+                break;
+        }
+    }
+    
+    // Update summary
+    function updateSummary() {
+        document.getElementById('summary-name').textContent = formData.full_name || '-';
+        document.getElementById('summary-email').textContent = formData.email || '-';
+        document.getElementById('summary-dob').textContent = formData.date_of_birth || '-';
+        
+        const genderMap = {
+            'male': 'مرد',
+            'female': 'زن',
+            'other': 'سایر'
+        };
+        document.getElementById('summary-gender').textContent = genderMap[formData.gender] || '-';
+    }
+    
+    // Submit registration
+    async function submitRegistration() {
+        // Validate all steps
+        if (!validateStep(1) || !validateStep(2)) {
+            showToast('لطفاً اطلاعات را به درستی تکمیل کنید.', 'error');
+            return;
+        }
+        
+        // Show loading
+        const submitBtn = document.querySelector('#step-3 button[onclick="submitRegistration()"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ثبت‌نام...';
+        submitBtn.disabled = true;
+        
+        try {
+            // Send registration request
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showToast('ثبت‌نام با موفقیت انجام شد!', 'success');
+                
+                // Redirect to login after short delay
+                setTimeout(() => {
+                    window.location.href = '/login?registered=true';
+                }, 1500);
+            } else {
+                showToast(data.error || 'خطا در ثبت‌نام.', 'error');
+            }
+        } catch (error) {
+            console.error('Registration error:', error);
+            showToast('خطا در ارتباط با سرور.', 'error');
+        } finally {
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set minimum date for birth date (18 years ago)
+        const today = new Date();
+        const minDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        document.getElementById('date_of_birth').max = minDate.toISOString().split('T')[0];
+        
+        // Format phone number
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.startsWith('0')) {
+                    value = value.substring(1);
+                }
+                if (value.length > 10) {
+                    value = value.substring(0, 10);
+                }
+                e.target.value = value;
+            }
+        });
+        
+        // Initialize password strength
+        checkPasswordStrength('');
+    });
+</script>
+{% endblock %}

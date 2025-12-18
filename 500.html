@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}خطای سرور - ۵۰۰{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-container {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 1rem;
+    }
+    
+    .error-content {
+        max-width: 600px;
+    }
+    
+    .error-code {
+        font-size: 8rem;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, #dc3545, #a71d2a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+    }
+    
+    .error-icon {
+        font-size: 4rem;
+        color: #dc3545;
+        margin-bottom: 1.5rem;
+    }
+    
+    .error-title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+    }
+    
+    .error-message {
+        font-size: 1.125rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+    
+    .error-details {
+        background: var(--light);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin: 2rem 0;
+        text-align: right;
+        direction: ltr;
+        font-family: monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        display: none;
+    }
+    
+    .error-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .status-info {
+        background: var(--light);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-content animate-fade-in-up">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="error-code">۵۰۰</div>
+        <h1 class="error-title">خطای داخلی سرور!</h1>
+        <p class="error-message">
+            متأسفانه مشکلی در سرور رخ داده است. تیم فنی ما از این مشکل مطلع شده‌اند و در حال رفع آن هستند.
+            لطفاً چند دقیقه دیگر مجدداً تلاش کنید.
+        </p>
+        
+        <div class="error-actions">
+            <button onclick="window.location.reload()" class="btn btn-primary">
+                <i class="fas fa-redo"></i>
+                بارگذاری مجدد صفحه
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline">
+                <i class="fas fa-home"></i>
+                بازگشت به خانه
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-danger">
+                <i class="fas fa-headset"></i>
+                گزارش مشکل
+            </a>
+        </div>
+        
+        <div class="mt-4">
+            <button class="btn btn-sm btn-outline" onclick="toggleDetails()">
+                <i class="fas fa-code"></i>
+                نمایش جزئیات فنی
+            </button>
+        </div>
+        
+        <div class="error-details" id="errorDetails">
+            <strong>Error Details:</strong><br>
+            <pre>{% if error %}{{ error }}{% else %}No additional error information available.{% endif %}</pre>
+        </div>
+        
+        <div class="status-info">
+            <h4><i class="fas fa-info-circle"></i> وضعیت سرویس</h4>
+            <div class="status-grid mt-3">
+                <div class="status-item">
+                    <span class="status-indicator bg-success"></span>
+                    <span>API تشخیص تصویر: فعال</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator bg-success"></span>
+                    <span>پایگاه داده: فعال</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator {% if not model_loaded %}bg-danger{% else %}bg-success{% endif %}"></span>
+                    <span>مدل هوش مصنوعی: {% if model_loaded %}فعال{% else %}غیرفعال{% endif %}</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator bg-success"></span>
+                    <span>سرور اصلی: فعال</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-5">
+            <p class="text-muted">
+                زمان کنونی سرور: <span id="serverTime">{{ now }}</span><br>
+                شناسه خطا: <code>{{ error_id if error_id else 'N/A' }}</code>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleDetails() {
+        const details = document.getElementById('errorDetails');
+        const button = event.target.closest('button');
+        
+        if (details.style.display === 'block') {
+            details.style.display = 'none';
+            button.innerHTML = '<i class="fas fa-code"></i> نمایش جزئیات فنی';
+        } else {
+            details.style.display = 'block';
+            button.innerHTML = '<i class="fas fa-eye-slash"></i> پنهان کردن جزئیات';
+        }
+    }
+    
+    // به روز رسانی زمان سرور
+    function updateServerTime() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('fa-IR');
+        document.getElementById('serverTime').textContent = timeString;
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        updateServerTime();
+        setInterval(updateServerTime, 1000);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,547 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد مدیریت - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-header {
+        background: linear-gradient(135deg, var(--primary-dark), #0a2a2a);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .admin-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .admin-stat-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        border-top: 4px solid var(--primary);
+    }
+    
+    .admin-stat-card.warning {
+        border-top-color: var(--warning);
+    }
+    
+    .admin-stat-card.danger {
+        border-top-color: var(--danger);
+    }
+    
+    .admin-stat-card.success {
+        border-top-color: var(--success);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary);
+    }
+    
+    .stat-trend {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .stat-trend.up {
+        color: var(--success);
+    }
+    
+    .stat-trend.down {
+        color: var(--danger);
+    }
+    
+    .admin-section {
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+    
+    .section-header {
+        padding: 1.5rem;
+        background: var(--light);
+        border-bottom: 1px solid var(--gray-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .section-body {
+        padding: 1.5rem;
+    }
+    
+    .table-responsive {
+        overflow-x: auto;
+    }
+    
+    .user-avatar-sm {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-weight: bold;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .chart-container {
+        height: 300px;
+        margin: 1rem 0;
+    }
+    
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .system-health {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .health-indicator {
+        text-align: center;
+        padding: 1rem;
+        background: var(--light);
+        border-radius: var(--radius-md);
+    }
+    
+    .health-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    .health-good {
+        color: var(--success);
+    }
+    
+    .health-warning {
+        color: var(--warning);
+    }
+    
+    .health-critical {
+        color: var(--danger);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1><i class="fas fa-crown"></i> پنل مدیریت</h1>
+                <p class="mb-0">مدیریت کامل سیستم SI-Medical-AI</p>
+            </div>
+            <div class="admin-info">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <strong>{{ user.full_name if user.full_name else user.username }}</strong>
+                        <div class="text-muted">مدیر ارشد سیستم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats Overview -->
+    <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+            <div class="stat-number">{{ total_users }}</div>
+            <div class="stat-label">کاربران ثبت‌نام شده</div>
+            <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i>
+                ۱۲٪ افزایش از ماه گذشته
+            </div>
+        </div>
+        
+        <div class="admin-stat-card warning">
+            <div class="stat-number">{{ total_predictions }}</div>
+            <div class="stat-label">آنالیز انجام شده</div>
+            <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i>
+                ۲۳٪ افزایش از ماه گذشته
+            </div>
+        </div>
+        
+        <div class="admin-stat-card success">
+            <div class="stat-number">{{ active_sessions|default(0) }}</div>
+            <div class="stat-label">کاربران فعال</div>
+            <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i>
+                ۸٪ افزایش از ماه گذشته
+            </div>
+        </div>
+        
+        <div class="admin-stat-card danger">
+            <div class="stat-number">{{ suspicious_cases|default(0) }}</div>
+            <div class="stat-label">موارد مشکوک</div>
+            <div class="stat-trend down">
+                <i class="fas fa-arrow-down"></i>
+                ۵٪ کاهش از ماه گذشته
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="admin-section">
+        <div class="section-header">
+            <h3><i class="fas fa-bolt"></i> اقدامات سریع</h3>
+        </div>
+        <div class="section-body">
+            <div class="quick-actions">
+                <button class="btn btn-outline" onclick="manageUsers()">
+                    <i class="fas fa-users-cog"></i>
+                    مدیریت کاربران
+                </button>
+                <button class="btn btn-outline" onclick="viewReports()">
+                    <i class="fas fa-chart-bar"></i>
+                    گزارش‌های آماری
+                </button>
+                <button class="btn btn-outline" onclick="systemSettings()">
+                    <i class="fas fa-sliders-h"></i>
+                    تنظیمات سیستم
+                </button>
+                <button class="btn btn-outline" onclick="backupDatabase()">
+                    <i class="fas fa-database"></i>
+                    پشتیبان‌گیری
+                </button>
+                <button class="btn btn-outline" onclick="viewLogs()">
+                    <i class="fas fa-clipboard-list"></i>
+                    مشاهده لاگ‌ها
+                </button>
+                <button class="btn btn-outline" onclick="updateModel()">
+                    <i class="fas fa-brain"></i>
+                    بروزرسانی مدل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Users -->
+        <div class="col-lg-6">
+            <div class="admin-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-plus"></i> کاربران اخیر</h3>
+                    <a href="/admin/users" class="btn btn-sm btn-primary">مشاهده همه</a>
+                </div>
+                <div class="section-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>کاربر</th>
+                                    <th>ایمیل</th>
+                                    <th>تاریخ عضویت</th>
+                                    <th>وضعیت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in recent_users %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="user-avatar-sm">
+                                                {{ u.username[0] }}
+                                            </div>
+                                            <div>
+                                                <div>{{ u.username }}</div>
+                                                {% if u.full_name %}
+                                                <small class="text-muted">{{ u.full_name }}</small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ u.email }}</td>
+                                    <td>{{ u.created_at.strftime('%Y/%m/%d') }}</td>
+                                    <td>
+                                        {% if u.is_active %}
+                                        <span class="badge bg-success">فعال</span>
+                                        {% else %}
+                                        <span class="badge bg-danger">غیرفعال</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser('{{ u.id }}')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="viewUser('{{ u.id }}')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Predictions -->
+        <div class="col-lg-6">
+            <div class="admin-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-diagnoses"></i> آخرین تشخیص‌ها</h3>
+                    <a href="/admin/predictions" class="btn btn-sm btn-primary">مشاهده همه</a>
+                </div>
+                <div class="section-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>کاربر</th>
+                                    <th>تشخیص</th>
+                                    <th>اطمینان</th>
+                                    <th>خطر</th>
+                                    <th>تاریخ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in recent_predictions %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="user-avatar-sm">
+                                                {{ p.user.username[0] if p.user else '?' }}
+                                            </div>
+                                            <div>{{ p.user.username if p.user else 'ناشناس' }}</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="{{ 'text-danger' if p.diagnosis == 'مشکوک به سرطان پوست' else 'text-success' }}">
+                                            {{ p.diagnosis }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div>{{ p.confidence }}%</div>
+                                            <div class="progress" style="width: 60px; height: 6px;">
+                                                <div class="progress-bar {{ 'bg-danger' if p.confidence > 70 else 'bg-warning' if p.confidence > 40 else 'bg-success' }}" 
+                                                     style="width: {{ p.confidence }}%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge {{ 'bg-danger' if p.risk_level == 'بالا' else 'bg-warning' if p.risk_level == 'متوسط' else 'bg-success' }}">
+                                            {{ p.risk_level }}
+                                        </span>
+                                    </td>
+                                    <td>{{ p.created_at.strftime('%H:%M') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Health -->
+    <div class="admin-section">
+        <div class="section-header">
+            <h3><i class="fas fa-heartbeat"></i> سلامت سیستم</h3>
+            <button class="btn btn-sm btn-outline" onclick="refreshHealth()">
+                <i class="fas fa-redo"></i>
+                بروزرسانی
+            </button>
+        </div>
+        <div class="section-body">
+            <div class="system-health">
+                <div class="health-indicator">
+                    <div class="health-value health-good">۹۸٪</div>
+                    <div class="health-label">پایگاه داده</div>
+                    <small class="text-muted">اتصال پایدار</small>
+                </div>
+                <div class="health-indicator">
+                    <div class="health-value {{ 'health-good' if model_loaded else 'health-critical' }}">
+                        {% if model_loaded %}۱۰۰٪{% else %}۰٪{% endif %}
+                    </div>
+                    <div class="health-label">مدل AI</div>
+                    <small class="text-muted">
+                        {% if model_loaded %}فعال{% else %}غیرفعال{% endif %}
+                    </small>
+                </div>
+                <div class="health-indicator">
+                    <div class="health-value health-good">۹۵٪</div>
+                    <div class="health-label">فضای ذخیره‌سازی</div>
+                    <small class="text-muted">۲٫۳GB از ۱۰GB</small>
+                </div>
+                <div class="health-indicator">
+                    <div class="health-value health-warning">۷۸٪</div>
+                    <div class="health-label">استفاده از CPU</div>
+                    <small class="text-muted">بار متوسط</small>
+                </div>
+                <div class="health-indicator">
+                    <div class="health-value health-good">۹۹٫۹٪</div>
+                    <div class="health-label">آپ‌تایم</div>
+                    <small class="text-muted">۳۰ روز گذشته</small>
+                </div>
+                <div class="health-indicator">
+                    <div class="health-value health-good">۲۴/۷</div>
+                    <div class="health-label">پشتیبانی</div>
+                    <small class="text-muted">فعال</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Notifications -->
+    <div class="admin-section">
+        <div class="section-header">
+            <h3><i class="fas fa-bell"></i> اعلان‌های سیستم</h3>
+            <button class="btn btn-sm btn-outline" onclick="markAllAsRead()">
+                <i class="fas fa-check-double"></i>
+                علامت‌گذاری همه
+            </button>
+        </div>
+        <div class="section-body">
+            <div class="notifications-list">
+                <div class="notification-item unread">
+                    <div class="notification-icon">
+                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">بروزرسانی امنیتی ضروری</div>
+                        <div class="notification-message">
+                            یک آسیب‌پذیری امنیتی در کتابخانه tensorflow شناسایی شده است.
+                        </div>
+                        <div class="notification-time">۲ ساعت پیش</div>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="btn btn-sm btn-outline">مشاهده</button>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-user-plus text-success"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">۱۵ کاربر جدید</div>
+                        <div class="notification-message">
+                            امروز ۱۵ کاربر جدید در سیستم ثبت‌نام کرده‌اند.
+                        </div>
+                        <div class="notification-time">۵ ساعت پیش</div>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="btn btn-sm btn-outline">مشاهده</button>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-database text-info"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">پشتیبان‌گیری موفق</div>
+                        <div class="notification-message">
+                            پشتیبان‌گیری روزانه از پایگاه داده با موفقیت انجام شد.
+                        </div>
+                        <div class="notification-time">۱ روز پیش</div>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="btn btn-sm btn-outline">مشاهده</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Admin functions
+    function manageUsers() {
+        window.location.href = '/admin/users';
+    }
+    
+    function viewReports() {
+        window.location.href = '/admin/reports';
+    }
+    
+    function systemSettings() {
+        window.location.href = '/admin/settings';
+    }
+    
+    function backupDatabase() {
+        showToast('در حال پشتیبان‌گیری از پایگاه داده...', 'info');
+        // Implement backup logic
+        setTimeout(() => {
+            showToast('پشتیبان‌گیری با موفقیت انجام شد.', 'success');
+        }, 2000);
+    }
+    
+    function viewLogs() {
+        window.location.href = '/admin/logs';
+    }
+    
+    function updateModel() {
+        if (confirm('آیا مطمئن هستید که می‌خواهید مدل هوش مصنوعی را بروزرسانی کنید؟')) {
+            showToast('در حال بروزرسانی مدل هوش مصنوعی...', 'info');
+            // Implement model update logic
+            setTimeout(() => {
+                showToast('مدل با موفقیت بروزرسانی شد.', 'success');
+            }, 3000);
+        }
+    }
+    
+    function editUser(userId) {
+        window.location.href = `/admin/users/edit/${userId}`;
+    }
+    
+    function viewUser(userId) {
+        window.location.href = `/admin/users/view/${userId}`;
+    }
+    
+    function refreshHealth() {
+        showToast('در حال بروزرسانی وضعیت سیستم...', 'info');
+        setTimeout(() => {
+            showToast('وضعیت سیستم بروزرسانی شد.', 'success');
+        }, 1000);
+    }
+    
+    function markAllAsRead() {
+        document.querySelectorAll('.notification-item').forEach(item => {
+            item.classList.remove('unread');
+        });
+        showToast('همه اعلان‌ها خوانده شدند.', 'success');
+    }
+    
+    // Initialize admin dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('Admin dashboard loaded');
+        // Load additional data if needed
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: si-medical-ai
+    env: python
+    region: frankfurt  # یا نزدیک‌ترین منطقه به کاربران شما
+    plan: free  # برای شروع رایگان
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.9.0

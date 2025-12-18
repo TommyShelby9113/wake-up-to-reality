@@ -1,0 +1,501 @@
+{% extends "base.html" %}
+
+{% block title %}تماس با ما - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-hero {
+        background: linear-gradient(135deg, 
+            rgba(15, 61, 62, 0.95) 0%, 
+            rgba(8, 61, 61, 0.95) 100%),
+            url("{{ url_for('static', filename='img/contact-hero.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 6rem 0 4rem;
+        text-align: center;
+    }
+    
+    .contact-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+    
+    .contact-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+        transition: transform var(--transition-normal);
+    }
+    
+    .contact-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .contact-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+    }
+    
+    .contact-form {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        box-shadow: var(--shadow-lg);
+        margin-top: -3rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .contact-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: var(--light);
+        border-radius: var(--radius-md);
+    }
+    
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+    
+    .faq-section {
+        margin-top: 4rem;
+    }
+    
+    .faq-item {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+    
+    .faq-item:hover {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .faq-item.active {
+        background: var(--light);
+    }
+    
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+    }
+    
+    .faq-answer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-light);
+        display: none;
+    }
+    
+    .faq-item.active .faq-answer {
+        display: block;
+    }
+    
+    .map-container {
+        height: 400px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-top: 2rem;
+        box-shadow: var(--shadow-md);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1 class="animate-fade-in-up">تماس با SI-Medical-AI</h1>
+            <p class="animate-fade-in-up" style="animation-delay: 0.1s;">
+                ما اینجا هستیم تا به سوالات شما پاسخ دهیم و در زمینه سلامت پوست همراهتان باشیم.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Contact Methods -->
+        <div class="contact-grid">
+            <div class="contact-card animate-fade-in-up">
+                <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>تماس تلفنی</h3>
+                <p>پاسخگویی ۲۴ ساعته به صورت همه روزه</p>
+                <div class="contact-number">
+                    <a href="tel:+9809386243500" class="btn btn-primary btn-lg mt-3">
+                        <i class="fas fa-phone"></i>
+                        ۰۹۳۸-۶۲۴-۳۵۰۰
+                    </a>
+                </div>
+                <p class="text-muted mt-2">پاسخگویی از ساعت ۸ صبح تا ۱۲ شب</p>
+            </div>
+            
+            <div class="contact-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>ایمیل</h3>
+                <p>پاسخ به ایمیل‌ها در کمتر از ۲۴ ساعت</p>
+                <div class="contact-email">
+                    <a href="mailto:si.medical9113@gmail.com" class="btn btn-outline btn-lg mt-3">
+                        <i class="fas fa-paper-plane"></i>
+                        si.medical9113@gmail.com
+                    </a>
+                </div>
+                <p class="text-muted mt-2">برای موضوعات فنی و پزشکی</p>
+            </div>
+            
+            <div class="contact-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="contact-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>پشتیبانی آنلاین</h3>
+                <p>چت زنده با کارشناسان ما</p>
+                <div class="contact-chat">
+                    <button class="btn btn-accent btn-lg mt-3" onclick="openLiveChat()">
+                        <i class="fas fa-comments"></i>
+                        شروع چت زنده
+                    </button>
+                </div>
+                <p class="text-muted mt-2">از ساعت ۹ صبح تا ۹ شب</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form animate-fade-in-up" style="animation-delay: 0.3s;">
+            <h2 class="text-center mb-4">فرم تماس با ما</h2>
+            <p class="text-center mb-4">لطفاً فرم زیر را تکمیل کنید تا در اسرع وقت با شما تماس بگیریم.</p>
+            
+            <form id="contactForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="name" class="form-label">نام کامل *</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="email" class="form-label">ایمیل *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="phone" class="form-label">شماره تلفن</label>
+                            <input type="tel" id="phone" name="phone" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="subject" class="form-label">موضوع *</label>
+                            <select id="subject" name="subject" class="form-control" required>
+                                <option value="">انتخاب موضوع</option>
+                                <option value="technical">مشکل فنی</option>
+                                <option value="medical">سوال پزشکی</option>
+                                <option value="account">مشکل حساب کاربری</option>
+                                <option value="payment">پرداخت و صورتحساب</option>
+                                <option value="cooperation">درخواست همکاری</option>
+                                <option value="other">سایر</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">پیام شما *</label>
+                    <textarea id="message" name="message" rows="6" class="form-control" required 
+                              placeholder="پیام خود را با جزئیات بنویسید..."></textarea>
+                </div>
+                
+                <div class="form-check mb-4">
+                    <input type="checkbox" id="consent" name="consent" class="form-check-input" required>
+                    <label for="consent" class="form-check-label">
+                        با <a href="{{ url_for('privacy') }}">سیاست حریم خصوصی</a> SI-Medical-AI موافقم و 
+                        می‌پذیرم که اطلاعات من برای پاسخگویی به درخواستم استفاده شود.
+                    </label>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i>
+                        ارسال پیام
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info-grid animate-fade-in-up" style="animation-delay: 0.4s;">
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h4>آدرس دفتر مرکزی</h4>
+                    <p>تهران، خیابان ولیعصر، شماره ۱۲۳۴</p>
+                    <small class="text-muted">شنبه تا چهارشنبه، ۸ صبح تا ۴ بعدازظهر</small>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h4>ساعات کاری</h4>
+                    <p>شنبه تا چهارشنبه: ۸ صبح تا ۴ بعدازظهر</p>
+                    <p>پنجشنبه: ۸ صبح تا ۱۲ ظهر</p>
+                    <small class="text-muted">جمعه‌ها تعطیل</small>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div>
+                    <h4>اورژانس پزشکی</h4>
+                    <p>در موارد اورژانسی پزشکی:</p>
+                    <p><strong>شماره ۱۱۵</strong> یا مراجعه به نزدیک‌ترین اورژانس</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h4>حریم خصوصی</h4>
+                    <p>تمامی اطلاعات شما محرمانه است و مطابق با قوانین حفظ حریم خصوصی نگهداری می‌شود.</p>
+                    <a href="{{ url_for('privacy') }}" class="btn btn-sm btn-outline mt-2">مشاهده سیاست‌ها</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section animate-fade-in-up" style="animation-delay: 0.5s;">
+            <h2 class="text-center mb-4">سوالات متداول</h2>
+            
+            <div class="faq-item" onclick="toggleFAQ(1)">
+                <div class="faq-question">
+                    <span>آیا خدمات SI-Medical-AI رایگان است؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        بله، خدمات اولیه از جمله تشخیص تصویر و مشاوره هوشمند کاملاً رایگان هستند. 
+                        برخی خدمات پیشرفته مانند تحلیل ژنتیک دارو ممکن است هزینه‌ای داشته باشند.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(2)">
+                <div class="faq-question">
+                    <span>چقدر طول می‌کشد تا پاسخ ایمیل را دریافت کنم؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        ما متعهد هستیم که به تمامی ایمیل‌ها در کمتر از ۲۴ ساعت پاسخ دهیم. 
+                        در روزهای کاری معمولاً در کمتر از ۴ ساعت پاسخ داده می‌شود.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(3)">
+                <div class="faq-question">
+                    <span>آیا اطلاعات پزشکی من امن است؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        بله، تمامی اطلاعات شما با استفاده از پیشرفته‌ترین روش‌های رمزنگاری 
+                        محافظت می‌شود و مطابق با استانداردهای بین‌المللی حریم خصوصی داده‌های 
+                        بهداشتی (HIPAA) نگهداری می‌شود.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFAQ(4)">
+                <div class="faq-question">
+                    <span>چگونه می‌توانم همکاری کنم؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        اگر پزشک، پژوهشگر یا توسعه‌دهنده هستید و علاقه‌مند به همکاری با ما 
+                        هستید، لطفاً از طریق فرم تماس درخواست خود را ارسال کنید یا مستقیماً 
+                        به ایمیل همکاری‌ها ارسال نمایید.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container animate-fade-in-up" style="animation-delay: 0.6s;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.779379619015!2d51.38877131525913!3d35.689197380192714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e011b7c7a7d35%3A0x5c7187f7a5b0a4c8!2sTehran%2C%20Tehran%20Province%2C%20Iran!5e0!3m2!1sen!2s!4v1633081234567!5m2!1sen!2s" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value,
+            consent: document.getElementById('consent').checked
+        };
+        
+        // Validation
+        if (!formData.consent) {
+            showToast('لطفاً موافقت با سیاست حریم خصوصی را تأیید کنید.', 'error');
+            return;
+        }
+        
+        // Show loading
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ارسال...';
+        submitBtn.disabled = true;
+        
+        try {
+            // Send contact form
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showToast('پیام شما با موفقیت ارسال شد! به زودی با شما تماس خواهیم گرفت.', 'success');
+                // Clear form
+                this.reset();
+            } else {
+                showToast(data.error || 'خطا در ارسال پیام.', 'error');
+            }
+        } catch (error) {
+            console.error('Contact form error:', error);
+            showToast('خطا در ارتباط با سرور.', 'error');
+        } finally {
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    // FAQ toggle
+    function toggleFAQ(faqNumber) {
+        const faqItem = document.querySelector(`.faq-item:nth-child(${faqNumber})`);
+        const isActive = faqItem.classList.contains('active');
+        
+        // Close all FAQs
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+            item.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+        });
+        
+        // Open clicked FAQ if it was closed
+        if (!isActive) {
+            faqItem.classList.add('active');
+            faqItem.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+        }
+    }
+    
+    // Live chat function
+    function openLiveChat() {
+        // Check if user is logged in
+        {% if session.get('user_id') %}
+            window.location.href = '#chat';
+            showToast('در حال اتصال به پشتیبانی آنلاین...', 'info');
+        {% else %}
+            showToast('لطفاً ابتدا وارد حساب کاربری خود شوید.', 'warning');
+            setTimeout(() => {
+                window.location.href = '{{ url_for("login") }}?redirect=chat';
+            }, 1500);
+        {% endif %}
+    }
+    
+    // Phone number click tracking
+    document.querySelector('a[href^="tel:"]').addEventListener('click', function() {
+        // Track phone call event
+        console.log('Phone number clicked:', this.href);
+    });
+    
+    // Email click tracking
+    document.querySelector('a[href^="mailto:"]').addEventListener('click', function() {
+        // Track email click event
+        console.log('Email clicked:', this.href);
+    });
+</script>
+{% endblock %}

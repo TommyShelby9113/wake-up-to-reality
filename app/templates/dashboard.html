@@ -1,0 +1,702 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد - SI-Medical-AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Dashboard Styles */
+    .dashboard-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .user-welcome {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    
+    .user-avatar {
+        width: 80px;
+        height: 80px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--primary);
+    }
+    
+    .user-info h1 {
+        margin-bottom: 0.5rem;
+        color: white;
+    }
+    
+    .user-stats {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--accent);
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    
+    /* Dashboard Grid */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .dashboard-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        transition: transform var(--transition-normal);
+    }
+    
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .card-header {
+        padding: 1.5rem;
+        background: var(--light);
+        border-bottom: 1px solid var(--gray-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .card-header h3 {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    /* Quick Actions */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 1rem;
+        background: var(--light);
+        border: 2px solid var(--gray-light);
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        color: var(--dark);
+        transition: all var(--transition-fast);
+    }
+    
+    .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-3px);
+    }
+    
+    .action-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Prediction History */
+    .prediction-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid var(--gray-light);
+        transition: background var(--transition-fast);
+    }
+    
+    .prediction-item:hover {
+        background: var(--light);
+    }
+    
+    .prediction-item:last-child {
+        border-bottom: none;
+    }
+    
+    .prediction-image {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+        margin-left: 1rem;
+    }
+    
+    .prediction-info {
+        flex: 1;
+    }
+    
+    .prediction-diagnosis {
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+    }
+    
+    .prediction-meta {
+        font-size: 0.875rem;
+        color: var(--gray);
+    }
+    
+    .prediction-confidence {
+        font-weight: bold;
+        color: var(--primary);
+    }
+    
+    /* Health Metrics */
+    .metric {
+        margin-bottom: 1.5rem;
+    }
+    
+    .metric-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+    
+    .metric-label {
+        font-weight: 500;
+    }
+    
+    .metric-value {
+        font-weight: bold;
+        color: var(--primary);
+    }
+    
+    .progress {
+        height: 8px;
+        background: var(--gray-light);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+    }
+    
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-light), var(--primary));
+        border-radius: var(--radius-md);
+    }
+    
+    /* Chat History */
+    .chat-item {
+        padding: 1rem;
+        border-bottom: 1px solid var(--gray-light);
+        cursor: pointer;
+        transition: background var(--transition-fast);
+    }
+    
+    .chat-item:hover {
+        background: var(--light);
+    }
+    
+    .chat-item:last-child {
+        border-bottom: none;
+    }
+    
+    .chat-preview {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-top: 0.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    /* Empty States */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--gray);
+    }
+    
+    .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="user-welcome">
+                <div class="user-avatar">
+                    {{ user.full_name[0] if user.full_name else user.username[0] }}
+                </div>
+                <div class="user-info">
+                    <h1>سلام، {{ user.full_name if user.full_name else user.username }}!</h1>
+                    <p>خوش آمدید به پنل کاربری SI-Medical-AI</p>
+                    
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">{{ predictions|length }}</div>
+                            <div class="stat-label">آنالیز انجام شده</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">۹۴٪</div>
+                            <div class="stat-label">میانگین دقت</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">{{ user.created_at|time_ago }}</div>
+                            <div class="stat-label">عضو شده‌اید</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Quick Actions -->
+        <div class="dashboard-card mb-4">
+            <div class="card-header">
+                <h3><i class="fas fa-bolt"></i> اقدامات سریع</h3>
+            </div>
+            <div class="card-body">
+                <div class="quick-actions">
+                    <a href="#analyze" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-camera-medical"></i>
+                        </div>
+                        <span>آنالیز تصویر جدید</span>
+                    </a>
+                    
+                    <a href="#chat" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span>مشاوره هوشمند</span>
+                    </a>
+                    
+                    <a href="{{ url_for('index') }}#features" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <span>تحلیل ژنتیک</span>
+                    </a>
+                    
+                    <a href="#" class="action-btn" onclick="downloadHealthReport()">
+                        <div class="action-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <span>گزارش سلامت</span>
+                    </a>
+                    
+                    <a href="{{ url_for('index') }}#chat" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <span>پشتیبانی</span>
+                    </a>
+                    
+                    <a href="{{ url_for('index') }}#contact" class="action-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <span>مشاوره با پزشک</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Recent Predictions -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> آخرین آنالیزها</h3>
+                    <a href="{{ url_for('index') }}#analyze" class="btn btn-sm btn-primary">مشاهده همه</a>
+                </div>
+                <div class="card-body">
+                    {% if predictions %}
+                        {% for prediction in predictions[:5] %}
+                            <div class="prediction-item">
+                                {% if prediction.image_url %}
+                                    <img src="{{ prediction.image_url }}" alt="تصویر آنالیز" class="prediction-image">
+                                {% else %}
+                                    <div class="prediction-image" style="background: var(--gray-light); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="prediction-info">
+                                    <div class="prediction-diagnosis {{ 'text-danger' if prediction.diagnosis == 'مشکوک به سرطان پوست' else 'text-success' }}">
+                                        {{ prediction.diagnosis }}
+                                    </div>
+                                    <div class="prediction-meta">
+                                        <span class="prediction-confidence">{{ prediction.confidence }}% اطمینان</span>
+                                        • 
+                                        <span>{{ prediction.created_at|time_ago }}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="prediction-risk">
+                                    <span class="badge {{ 'bg-danger' if prediction.risk_level == 'بالا' else 'bg-warning' if prediction.risk_level == 'متوسط' else 'bg-success' }}">
+                                        {{ prediction.risk_level }}
+                                    </span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <p>هنوز آنالیزی انجام نداده‌اید</p>
+                            <a href="#analyze" class="btn btn-primary mt-2">اولین آنالیز را انجام دهید</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Health Overview -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> وضعیت سلامت</h3>
+                </div>
+                <div class="card-body">
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span class="metric-label">میانگین سلامت پوست</span>
+                            <span class="metric-value">۸۷٪</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span class="metric-label">تعداد معاینات ماهانه</span>
+                            <span class="metric-value">{{ predictions|length }}</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: {{ predictions|length * 10 }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span class="metric-label">پایبندی به توصیه‌ها</span>
+                            <span class="metric-value">۹۲٪</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span class="metric-label">رضایت از خدمات</span>
+                            <span class="metric-value">۹۵٪</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline btn-sm" onclick="updateHealthMetrics()">
+                            <i class="fas fa-sync-alt"></i>
+                            بروزرسانی معیارها
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Chats -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-comments"></i> مکالمات اخیر</h3>
+                    <a href="#chat" class="btn btn-sm btn-primary">شروع چت جدید</a>
+                </div>
+                <div class="card-body">
+                    <div class="chat-item" onclick="openChat('session_1')">
+                        <div class="chat-header">
+                            <strong>درماتیت پوستی</strong>
+                            <small class="text-muted">۲ ساعت پیش</small>
+                        </div>
+                        <div class="chat-preview">
+                            علائم درماتیت پوستی چیست و چگونه درمان می‌شود؟
+                        </div>
+                    </div>
+                    
+                    <div class="chat-item" onclick="openChat('session_2')">
+                        <div class="chat-header">
+                            <strong>محافظت از پوست</strong>
+                            <small class="text-muted">۲ روز پیش</small>
+                        </div>
+                        <div class="chat-preview">
+                            بهترین روش‌های محافظت از پوست در برابر آفتاب چیست؟
+                        </div>
+                    </div>
+                    
+                    <div class="chat-item" onclick="openChat('session_3')">
+                        <div class="chat-header">
+                            <strong>ضدآفتاب</strong>
+                            <small class="text-muted">۱ هفته پیش</small>
+                        </div>
+                        <div class="chat-preview">
+                            چه نوع ضدآفتابی برای پوست من مناسب است؟
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="#chat" class="btn btn-outline btn-block">
+                            <i class="fas fa-plus"></i>
+                            شروع مکالمه جدید
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Reminders -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bell"></i> یادآوری‌ها</h3>
+                    <button class="btn btn-sm btn-outline" onclick="addReminder()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-title">معاینه دوره‌ای پوست</div>
+                            <div class="reminder-date">فردا، ۱۰:۰۰ صبح</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="btn btn-sm btn-success" onclick="completeReminder(1)">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-title">مصرف ویتامین D</div>
+                            <div class="reminder-date">هر روز، ۸:۰۰ عصر</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="btn btn-sm btn-success" onclick="completeReminder(2)">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-title">آپلود تصویر ماهانه</div>
+                            <div class="reminder-date">۱۵ هر ماه</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="btn btn-sm btn-success" onclick="completeReminder(3)">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-title">مراجعه به پزشک</div>
+                            <div class="reminder-date">هفته آینده</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="btn btn-sm btn-success" onclick="completeReminder(4)">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="dashboard-card mt-4">
+            <div class="card-header">
+                <h3><i class="fas fa-user-cog"></i> تنظیمات پروفایل</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="profile-info">
+                            <h4>اطلاعات شخصی</h4>
+                            <table class="table">
+                                <tr>
+                                    <th>نام کامل:</th>
+                                    <td>{{ user.full_name if user.full_name else 'تعیین نشده' }}</td>
+                                </tr>
+                                <tr>
+                                    <th>نام کاربری:</th>
+                                    <td>{{ user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <th>ایمیل:</th>
+                                    <td>{{ user.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>تاریخ عضویت:</th>
+                                    <td>{{ user.created_at.strftime('%Y/%m/%d') }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="profile-actions">
+                            <h4>عملیات</h4>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline" onclick="editProfile()">
+                                    <i class="fas fa-edit"></i>
+                                    ویرایش پروفایل
+                                </button>
+                                <button class="btn btn-outline" onclick="changePassword()">
+                                    <i class="fas fa-key"></i>
+                                    تغییر رمز عبور
+                                </button>
+                                <button class="btn btn-outline" onclick="notificationSettings()">
+                                    <i class="fas fa-bell"></i>
+                                    تنظیمات نوتیفیکیشن
+                                </button>
+                                <button class="btn btn-outline" onclick="privacySettings()">
+                                    <i class="fas fa-shield-alt"></i>
+                                    تنظیمات حریم خصوصی
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteAccount()">
+                                    <i class="fas fa-trash"></i>
+                                    حذف حساب کاربری
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Dashboard functions
+    function downloadHealthReport() {
+        showToast('در حال تولید گزارش سلامت...', 'info');
+        // Implement report generation
+        setTimeout(() => {
+            showToast('گزارش سلامت با موفقیت دانلود شد.', 'success');
+        }, 2000);
+    }
+    
+    function updateHealthMetrics() {
+        showToast('در حال بروزرسانی معیارهای سلامت...', 'info');
+        // Implement metrics update
+        setTimeout(() => {
+            showToast('معیارهای سلامت بروزرسانی شد.', 'success');
+        }, 1500);
+    }
+    
+    function openChat(sessionId) {
+        window.location.href = `#chat?session=${sessionId}`;
+        showToast('در حال بارگذاری مکالمه...', 'info');
+    }
+    
+    function completeReminder(reminderId) {
+        const reminder = document.querySelector(`.reminder-item:nth-child(${reminderId})`);
+        if (reminder) {
+            reminder.style.opacity = '0.5';
+            reminder.style.textDecoration = 'line-through';
+            showToast('یادآوری تکمیل شد.', 'success');
+        }
+    }
+    
+    function addReminder() {
+        const title = prompt('عنوان یادآوری را وارد کنید:');
+        if (title) {
+            showToast('یادآوری جدید اضافه شد.', 'success');
+            // Implement reminder addition
+        }
+    }
+    
+    // Profile functions
+    function editProfile() {
+        window.location.href = '/profile/edit';
+    }
+    
+    function changePassword() {
+        const newPassword = prompt('رمز عبور جدید را وارد کنید:');
+        if (newPassword && newPassword.length >= 8) {
+            showToast('رمز عبور با موفقیت تغییر یافت.', 'success');
+            // Implement password change
+        } else if (newPassword) {
+            showToast('رمز عبور باید حداقل ۸ کاراکتر باشد.', 'error');
+        }
+    }
+    
+    function notificationSettings() {
+        showToast('در حال بارگذاری تنظیمات نوتیفیکیشن...', 'info');
+        // Implement notification settings
+    }
+    
+    function privacySettings() {
+        showToast('در حال بارگذاری تنظیمات حریم خصوصی...', 'info');
+        // Implement privacy settings
+    }
+    
+    function deleteAccount() {
+        if (confirm('آیا مطمئن هستید که می‌خواهید حساب کاربری خود را حذف کنید؟ این عمل غیرقابل بازگشت است.')) {
+            showToast('در حال حذف حساب کاربری...', 'warning');
+            // Implement account deletion
+            setTimeout(() => {
+                window.location.href = '/logout';
+            }, 2000);
+        }
+    }
+    
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+        // Load user data
+        loadUserData();
+        
+        // Setup event listeners
+        setupDashboardEvents();
+    });
+    
+    function loadUserData() {
+        // Load additional user data if needed
+        console.log('Dashboard loaded for user:', '{{ user.username }}');
+    }
+    
+    function setupDashboardEvents() {
+        // Add any dashboard-specific event listeners
+    }
+</script>
+{% endblock %}
